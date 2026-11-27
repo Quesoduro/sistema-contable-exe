@@ -1,0 +1,30 @@
+name: Compilar EXE Portable
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Instalar dependencias
+        run: npm install
+
+      - name: Compilar .EXE Portable
+        run: npm run build
+
+      - name: Subir ejecutable generado
+        uses: actions/upload-artifact@v4
+        with:
+          name: SistemaContable-Portable
+          path: dist/*.exe
